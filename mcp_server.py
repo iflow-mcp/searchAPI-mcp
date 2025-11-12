@@ -588,8 +588,12 @@ async def search_google_videos(
     
     return await make_searchapi_request(params)
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the MCP server"""
     # 从环境变量获取 transport 类型，默认为 stdio
     transport = os.environ.get("MCP_TRANSPORT", "stdio")
     # 初始化并运行服务器
-    mcp.run(transport=transport) 
+    mcp.run(transport=transport)
+
+if __name__ == "__main__":
+    main()
